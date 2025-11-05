@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>청그린재단</title>
+  <style>
+    /* ===== 기본 스타일 ===== */
+    body {
+      margin: 0;
+      font-family: 'Arial', sans-serif;
+      background-color: #eaf6f0;
+      color: #024731;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    /* ===== 헤더 ===== */
+    header {
+      background-color: #036b3a;
+      color: white;
+      padding: 20px;
+      text-align: center;
+      position: sticky;
+      top: 0;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 2.2rem;
+    }
+
+    header p {
+      margin: 5px 0 0 0;
+      font-size: 1.1rem;
+      font-style: italic;
+    }
+
+    /* ===== 네비게이션 ===== */
+    nav {
+      display: flex;
+      justify-content: center;
+      background-color: #048f53;
+    }
+
+    nav a {
+      padding: 15px 25px;
+      font-weight: bold;
+      color: white;
+      transition: background 0.3s;
+    }
+
+    nav a:hover {
+      background-color: #036b3a;
+    }
+
+    /* ===== 메인 섹션 ===== */
+    main {
+      max-width: 1200px;
+      margin: 30px auto;
+      padding: 0 20px;
+    }
+
+    section {
+      margin-bottom: 50px;
+    }
+
+    .hero {
+      background: url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1350&q=80') center/cover no-repeat;
+      height: 400px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      text-shadow: 2px 2px 8px rgba(0,0,0,0.7);
+      border-radius: 10px;
+    }
+
+    .hero h2 {
+      font-size: 2.5rem;
+      text-align: center;
+    }
+
+    /* ===== 핵심 활동 섹션 ===== */
+    .activities {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+    }
+
+    .activity-card {
+      background-color: #d9f0e1;
+      padding: 20px;
+      border-radius: 10px;
+      text-align: center;
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .activity-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+    }
+
+    .activity-card img {
+      width: 80px;
+      margin-bottom: 15px;
+    }
+
+    /* ===== 버튼 ===== */
+    .btn {
+      display: inline-block;
+      background-color: #036b3a;
+      color: white;
+      padding: 12px 25px;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      font-weight: bold;
+      transition: background 0.3s;
+      margin-top: 15px;
+    }
+
+    .btn:hover {
+      background-color: #048f53;
+    }
+
+    /* ===== 푸터 ===== */
+    footer {
+      background-color: #036b3a;
+      color: white;
+      text-align: center;
+      padding: 20px;
+    }
+
+  </style>
+</head>
+<body>
+
+  <!-- ===== 헤더 ===== -->
+  <header>
+    <h1>청그린재단</h1>
+    <p>청소년의 푸른 생각이 세상을 맑게</p>
+  </header>
+
+  <!-- ===== 네비게이션 ===== -->
+  <nav>
+    <a href="#about">소개</a>
+    <a href="#activities">핵심 활동</a>
+    <a href="#contact">연락처</a>
+  </nav>
+
+  <!-- ===== 메인 ===== -->
+  <main>
+    <!-- 히어로 섹션 -->
+    <section class="hero" id="about">
+      <h2>함께 지키는 우리 지역의 생태와 환경</h2>
+    </section>
+
+    <!-- 핵심 활동 섹션 -->
+    <section id="activities">
+      <h2 style="text-align:center; margin-bottom:30px;">핵심 활동: 지역 생태 보호</h2>
+      <div class="activities">
+        <div class="activity-card">
+          <img src="https://img.icons8.com/ios-filled/100/024731/plant-under-rain.png" alt="나무 심기">
+          <h3>나무 심기</h3>
+          <p>지역 공원과 학교에 나무를 심어 생태 환경을 개선합니다.</p>
+          <button class="btn" onclick="joinActivity('나무 심기')">참여하기</button>
+        </div>
+        <div class="activity-card">
+          <img src="https://img.icons8.com/ios-filled/100/024731/recycle-sign.png" alt="재활용 캠페인">
+          <h3>재활용 캠페인</h3>
+          <p>교내·지역사회에서 플라스틱과 쓰레기 줄이기 활동을 진행합니다.</p>
+          <button class="btn" onclick="joinActivity('재활용 캠페인')">참여하기</button>
+        </div>
+        <div class="activity-card">
+          <img src="https://img.icons8.com/ios-filled/100/024731/water.png" alt="청소 봉사">
+          <h3>하천 청소 봉사</h3>
+          <p>지역 하천과 공원을 깨끗하게 유지하기 위한 봉사활동입니다.</p>
+          <button class="btn" onclick="joinActivity('하천 청소 봉사')">참여하기</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 연락처 섹션 -->
+    <section id="contact" style="text-align:center;">
+      <h2>문의하기</h2>
+      <p>이메일: contact@cheonggreen.org</p>
+      <p>전화: 010-1234-5678</p>
+      <button class="btn" onclick="alert('문의가 접수되었습니다!')">문의 보내기</button>
+    </section>
+  </main>
+
+  <!-- ===== 푸터 ===== -->
+  <footer>
+    &copy; 2025 청그린재단. 모든 권리 보유.
+  </footer>
+
+  <!-- ===== JS ===== -->
+  <script>
+    function joinActivity(activity) {
+      alert(activity + " 활동에 참여해주셔서 감사합니다!");
+    }
+  </script>
+
+</body>
+</html>
